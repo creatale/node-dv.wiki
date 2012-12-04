@@ -24,6 +24,18 @@ Creates an image from a Buffer object, that contains the PNG encoded image.
 
 Creates an image from an RGBA buffer with the specified with and height.
 
+### Image#width
+
+Returns the width of the image in pixels.
+
+### Image#height
+
+Returns the height of the image in pixels.
+
+### Image#depth
+
+Returns the depth of the image in bits per pixel.
+
 ### Image#invert()
 
 Returns the (boolean) inverse of this image.
