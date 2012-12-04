@@ -1,8 +1,8 @@
 # API Reference
 
-This is the API Reference of DocumentVision. It lists all functions that can be called, documents the parameters and provides small code snippets to facilitate learning.
+This is the API reference of DocumentVision. It lists all functions that can be called, documents the parameters and provides small code snippets to facilitate learning.
 
-**Note: Since the API is far from final, this page is a work in progess.**
+**Note: Since the API is far from final, this page is a work in progress.**
 
 ## Image
 
@@ -46,7 +46,7 @@ Returns the set subtraction of two images with equal depth, aligning them to the
 
 ### Image#rotate(angle)
 
-Rotates an about its center by the specified angle in degree and returns the resulting image.
+Rotates the image around its center by the specified angle in degrees and returns the resulting image.
 
 ### Image#scale(scaleX, scaleY)
 
@@ -80,7 +80,7 @@ Applies an [Dilate Filter](http://en.wikipedia.org/wiki/Dilation_%28morphology%2
 
 Applies [Otsu's Method](http://en.wikipedia.org/wiki/Otsu%27s_method) for computing the threshold of a grayscale image. It computes a threshold for each tile of the specified size and performs the threshold operation, resulting in a binary image for each tile. These are stitched into the final result. 
 
-The smooth size controls the a convolution kernel applied to threshold array (use 0 for no smoothing). The score fractor controls the fraction of the max. Otsu score (typically 0.1; use 0.0 for standard Otsu). The result is returned as object containing two images:
+The smooth size controls the a convolution kernel applied to threshold array (use 0 for no smoothing). The score factor controls the fraction of the max. Otsu score (typically 0.1; use 0.0 for standard Otsu). The result is returned as object containing two images:
 
 ```javascript
 {
@@ -96,7 +96,7 @@ Tries to find the skew of this image. The resulting angle is in degree. The conf
 ```javascript
 {
 	"angle": Number,
-	"confidence": Numer
+	"confidence": Number
 }
 ```
 
@@ -107,9 +107,9 @@ Tries to extract connected components (think of flood fill). The connectivity ca
 ```javascript
 [ {
 	"x": Number,
-	"y": Numer,
-	"width": Numer,
-	"height": Numer
+	"y": Number,
+	"width": Number,
+	"height": Number
 } ]
 ```
 
