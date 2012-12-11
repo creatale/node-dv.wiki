@@ -169,18 +169,18 @@ Converts an image to the an PNG encoded buffer.
 
 ### ZXing#findCode()
 
-## OMR
+## TickReader
 
-### OMR#constructor()
+### TickReader#constructor()
 
-### OMR#getHorizontalProjection()
+### TickReader#getHorizontalProjection()
 
-### OMR#getVerticalProjection()
+### TickReader#getVerticalProjection()
 
-### OMR#locatePeaks()
+### TickReader#locatePeaks()
 
-### OMR#getFill()
+### TickReader#getFill()
 
-### OMR#getFillRatio()
+### TickReader#getFillRatio()
 
-### OMR#checkboxIsChecked()
+### TickReader#checkboxIsChecked()
