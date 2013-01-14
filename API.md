@@ -169,6 +169,8 @@ Converts an image to the an PNG encoded buffer.
 
 ### ZXing#findCode()
 
+### ZXing#findCodes()
+
 ## TickReader
 
 ### TickReader#constructor()
