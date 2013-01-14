@@ -167,6 +167,8 @@ Converts an image to the an PNG encoded buffer.
 
 ### ZXing#image
 
+### ZXing#tryHarder
+
 ### ZXing#findCode()
 
 ### ZXing#findCodes()
