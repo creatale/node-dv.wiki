@@ -123,8 +123,9 @@ Tries to extract connected components (think of flood fill). The connectivity ca
 	"width": Number,
 	"height": Number
 } ]
+```
 
-### Image#clearBox(x, y, width, height)```
+### Image#clearBox(x, y, width, height)
 
 **Note: this function actually changes the image!**
 
