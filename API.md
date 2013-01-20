@@ -123,13 +123,18 @@ Tries to extract connected components (think of flood fill). The connectivity ca
 	"width": Number,
 	"height": Number
 } ]
-```
+
+### Image#clearBox(x, y, width, height)```
+
+**Note: this function actually changes the image!**
+
+Fills a specified rectangle with wite.
 
 ### Image#drawBox(x, y, width, height, borderWidth, operation)
 
 **Note: this function actually changes the image!**
 
-Draws a rectangle to this image with the specified border. The operation, that can be used for manipulating pixels can be `set`, `unset` and `flip`.
+Draws a rectangle to this image with the specified border. The possible pixel manipulating operations are `set`, `unset` and `flip`.
 
 ### Image#toBuffer('png')
 
