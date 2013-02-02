@@ -22,7 +22,11 @@ Creates an image from a Buffer object, that contains the PNG encoded image.
 
 ### Image#constructor('rgba', buffer, width, height)
 
-Creates an image from an RGBA buffer with the specified with and height.
+Creates an image from an RGBA buffer (32 bit per pixel) with the specified with and height.
+
+### Image#constructor('rgb', buffer, width, height)
+
+Creates an image from an RGB buffer (24 bit per pixel) with the specified with and height.
 
 ### Image#width
 
