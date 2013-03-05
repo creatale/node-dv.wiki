@@ -6,11 +6,9 @@ This is the API reference of DocumentVision. It lists all functions that can be 
 
 ## Image
 
-An `Image` object stores a RGB or grayscale bitmap with 8-bit per channel. Its mostly backed by [Leptonica](http://www.leptonica.com/) and binding functions from it is quite easy.
+An `Image` object stores either a RGB or grayscale bitmap with 8 bit per channel, or a monochrome bitmap with 1 bit per pixel. Loading 32 bit RGBA is supported for convenience, but the alpha channel will be discarded. Some operations are only available for certain bitdepths, and no automatic conversion is done. See `toGray`, `threshold`, and `otsuAdaptiveThreshold` for that.
 
-### Image#constructor()
-
-Creates an empty image.
+Its mostly backed by [Leptonica](http://www.leptonica.com/). Operations will return the result in a copy of the image unless noted in the description. Even if they don't, they will return the original object so all operations are chainable.
 
 ### Image#constructor(otherImage)
 
@@ -22,11 +20,14 @@ Creates an image from a Buffer object, that contains the PNG encoded image.
 
 ### Image#constructor('rgba', buffer, width, height)
 
-Creates an image from an RGBA buffer (32 bit per pixel) with the specified with and height.
+Creates an image from an RGBA buffer (32 bit per pixel) with the specified width and height.
 
 ### Image#constructor('rgb', buffer, width, height)
 
-Creates an image from an RGB buffer (24 bit per pixel) with the specified with and height.
+Creates an image from an RGB buffer (24 bit per pixel) with the specified width and height.
+
+### Image#constructor('gray', buffer, width, height)
+Creates an image from a grayscale buffer (8 bit per pixel) with the specified width and height.
 
 ### Image#width
 
@@ -38,7 +39,8 @@ Returns the height of the image in pixels.
 
 ### Image#depth
 
-Returns the depth of the image in bits per pixel.
+Returns the depth of the image in bits per pixel, i.e. one of 32 (color), 8 (grayscale) or 1 (monochrome).
+
 
 ### Image#invert()
 
@@ -58,15 +60,39 @@ Returns the (boolean) exclusive disjunction of two images with equal depth, alig
 
 ### Image#subtract(otherImage)
 
-Returns the set subtraction of two images with equal depth, aligning them to the upper left corner.
+If the images are monochrome, dispatches to Leptonica's `pixSubtract` and is equivalent to `a.and(b.invert())`. Otherwise, returns the channelwise subtraction of b from a, clipped at zero.
+
+Example:
+```javascript
+redness = colorImage.toGray(1, 0, 0).subtract(colorImage.toGray(0, 0.5, 0.5))
+```
+
+
+### Image#histogram(mask)
+
+Only available for grayscale images. Returns the histogram in an array of length 256, where each entry represents the fraction (0.0 to 1.0) of that color in the image.
+
+The `mask` parameter is optional and must be a monochrome image of same width and height; only pixels where `mask` is 0 will be counted.
+
+### Image#applyCurve(mapping, mask)
+
+**Note: this function actually changes the image!**
+
+Available for grayscale and color images. Channelwise maps each pixel of image using `mapping`, which must be an array of length 256 with integer values between 0 and 255.
+
+The `mask` parameter is optional and must be a monochrome image of same width and height; only pixels where `mask` is 0 will be modified.
 
 ### Image#rotate(angle)
 
-Rotates the image around its center by the specified angle in degrees and returns the resulting image.
+Rotates the image around its center by the specified angle in degrees.
+
+### Image#scale(scale)
+
+Scales an image proportionally by scale (1.0 = 100%).
 
 ### Image#scale(scaleX, scaleY)
 
-Scales an image by scaleX and scaleY (1.0 = 100%) and returns the resulting image.
+Scales an image by scaleX and scaleY (1.0 = 100%).
 
 ### Image#crop(left, top, width, height)
 
@@ -76,13 +102,22 @@ Crops an image from this image by the specified rectangle and returns the result
 
 Applies a rank (0.0 ... 1.0) filter of the specified width and height (think of it as radius) to this image and returns the result. If you set rank to 0.5 you'll get a [Median Filter](http://en.wikipedia.org/wiki/Median_filter). Note that this type of filter works best with odd sizes like 3 or 5.
 
+
+### Image#threshold(value = 128)
+
+Converts a grayscale image to monochrome using a global threshold. `value` must be between 0 and 255.
+
+### Image#toGray()
+
+Converts an image to grayscale using default settings. Can be used to convert monochrome images back to grayscale.
+
 ### Image#toGray(redWeight, greenWeight, blueWeight)
 
 Converts an RGB image to grayscale using the specified widths for each channel.
 
 ### Image#toGray(selector)
 
-Converts an RGB image to grayscale by selecting either the `'min'` or `'max'` channel.
+Converts an RGB image to grayscale by selecting either the `'min'` or `'max'` channel. This can act as a simple color filter: 'max' maps colored pixels towards white, while 'min' maps colored pixels towards black.
 
 ### Image#erode(width, height)
 
@@ -90,7 +125,7 @@ Applies an [Erode Filter](http://en.wikipedia.org/wiki/Erosion_%28morphology%29)
 
 ### Image#dilate(width, height)
 
-Applies an [Dilate Filter](http://en.wikipedia.org/wiki/Dilation_%28morphology%29) and returns the result.
+Applies a [Dilate Filter](http://en.wikipedia.org/wiki/Dilation_%28morphology%29) and returns the result.
 
 ### Image#otsuAdaptiveThreshold(tileWidth, tileHeight, smoothWidth, smoothHeight, scoreFactor)
 
@@ -107,7 +142,7 @@ The smooth size controls the a convolution kernel applied to threshold array (us
 
 ### Image#findSkew()
 
-Tries to find the skew of this image. The resulting angle is in degree. The confidence is between 0.0 and 1.0. The result is returned as object:
+Only available for monochrome images. Tries to find the skew of this image. The resulting angle is in degree. The confidence is between 0.0 and 1.0. The result is returned as object:
 
 ```javascript
 {
@@ -118,7 +153,7 @@ Tries to find the skew of this image. The resulting angle is in degree. The conf
 
 ### Image#connectedComponents(connectivity)
 
-Tries to extract connected components (think of flood fill). The connectivity can be specified as 4 or 8 directions. The result is returned as an array of objects:
+Only available for monochrome images. Tries to extract connected components (think of flood fill). The connectivity can be specified as 4 or 8 directions. The result is returned as an array of objects:
 
 ```javascript
 [ {
@@ -133,7 +168,7 @@ Tries to extract connected components (think of flood fill). The connectivity ca
 
 **Note: this function actually changes the image!**
 
-Fills a specified rectangle with wite.
+Fills a specified rectangle with white.
 
 ### Image#drawBox(x, y, width, height, borderWidth, operation)
 
@@ -141,9 +176,13 @@ Fills a specified rectangle with wite.
 
 Draws a rectangle to this image with the specified border. The possible pixel manipulating operations are `set`, `unset` and `flip`.
 
+### Image#toBuffer()
+
+Returns the raw image data as buffer. For color images, the result contains three bytes per pixel in the order R, G, B; for grayscale *and* monochrome images, it contains one byte per pixel.
+
 ### Image#toBuffer('png')
 
-Converts an image to the an PNG encoded buffer.
+Converts an image to a PNG encoded buffer.
 
 ## Tesseract
 
