@@ -41,7 +41,6 @@ Returns the height of the image in pixels.
 
 Returns the depth of the image in bits per pixel, i.e. one of 32 (color), 8 (grayscale) or 1 (monochrome).
 
-
 ### Image#invert()
 
 Returns the (boolean) inverse of this image.
@@ -66,7 +65,6 @@ Example:
 ```javascript
 redness = colorImage.toGray(1, 0, 0).subtract(colorImage.toGray(0, 0.5, 0.5))
 ```
-
 
 ### Image#histogram(mask)
 
@@ -101,7 +99,6 @@ Crops an image from this image by the specified rectangle and returns the result
 ### Image#rankFilter(width, height, rank)
 
 Applies a rank (0.0 ... 1.0) filter of the specified width and height (think of it as radius) to this image and returns the result. If you set rank to 0.5 you'll get a [Median Filter](http://en.wikipedia.org/wiki/Median_filter). Note that this type of filter works best with odd sizes like 3 or 5.
-
 
 ### Image#threshold(value = 128)
 
@@ -212,17 +209,63 @@ Converts an image to a PNG encoded buffer.
 
 ## ZXing
 
+A `ZXing` object represents a barcode reader. By default it attempts to decode all barcode formats that [ZXing](http://code.google.com/p/zxing/) supports.
+
 ### ZXing#constructor()
+
+Default constructor.
+
+### ZXing#constructor(image)
+
+Initializes a barcode reader with the specified image as input.
 
 ### ZXing#image
 
+Accessor for the input image this barcode reader operates on.
+
 ### ZXing#formats
+
+List of barcodes the reader tries to find. It's specified as an object and missing properties account as `false`:
+
+```javascript
+{
+	QR_CODE: true,
+	DATA_MATRIX: true,
+	PDF417: true,
+	UPC_E: true,
+	UPC_A: true,
+	EAN_8: true,
+	EAN_13: true,
+	CODE_128: true,
+	CODE_39: true,
+	ITF: true,
+	AZTEC: true 
+}
+```
 
 ### ZXing#tryHarder
 
+If try harder is enabled, the barcode reader spends more time trying to find a barcode (optimize for accuracy, not speed).
+
 ### ZXing#findCode()
 
+Returns the first barcode found as an object with the following format:
+
+```javascript
+{
+	type: String,
+	data: String,
+	buffer: Buffer,
+	points: [ {
+		x: Number,
+		y: Number
+	} ]
+}
+```
+
 ### ZXing#findCodes()
+
+Returns all barcodes found as an array of objects in the same format as `ZXing#findCode()`.
 
 ## TickReader
 
