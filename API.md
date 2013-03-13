@@ -66,20 +66,6 @@ Example:
 redness = colorImage.toGray(1, 0, 0).subtract(colorImage.toGray(0, 0.5, 0.5))
 ```
 
-### Image#histogram(mask)
-
-Only available for grayscale images. Returns the histogram in an array of length 256, where each entry represents the fraction (0.0 to 1.0) of that color in the image.
-
-The `mask` parameter is optional and must be a monochrome image of same width and height; only pixels where `mask` is 0 will be counted.
-
-### Image#applyCurve(mapping, mask)
-
-**Note: this function actually changes the image!**
-
-Available for grayscale and color images. Channelwise maps each pixel of image using `mapping`, which must be an array of length 256 with integer values between 0 and 255.
-
-The `mask` parameter is optional and must be a monochrome image of same width and height; only pixels where `mask` is 0 will be modified.
-
 ### Image#rotate(angle)
 
 Rotates the image around its center by the specified angle in degrees.
@@ -95,6 +81,22 @@ Scales an image by scaleX and scaleY (1.0 = 100%).
 ### Image#crop(left, top, width, height)
 
 Crops an image from this image by the specified rectangle and returns the resulting image.
+
+### Image#histogram(mask)
+
+Only available for grayscale images. Returns the histogram in an array of length 256, where each entry represents the fraction (0.0 to 1.0) of that color in the image.
+
+The `mask` parameter is optional and must be a monochrome image of same width and height; only pixels where `mask` is 0 will be counted.
+
+### Image#setMasked(mask, value)
+
+### Image#applyCurve(mapping, mask)
+
+**Note: this function actually changes the image!**
+
+Available for grayscale and color images. Channelwise maps each pixel of image using `mapping`, which must be an array of length 256 with integer values between 0 and 255.
+
+The `mask` parameter is optional and must be a monochrome image of same width and height; only pixels where `mask` is 0 will be modified.
 
 ### Image#rankFilter(width, height, rank)
 
@@ -123,6 +125,10 @@ Applies an [Erode Filter](http://en.wikipedia.org/wiki/Erosion_%28morphology%29)
 ### Image#dilate(width, height)
 
 Applies a [Dilate Filter](http://en.wikipedia.org/wiki/Dilation_%28morphology%29) and returns the result.
+
+### Image#thin(type, connectivity, maxIterations)
+
+### Image#maxDynamicRange(scale)
 
 ### Image#otsuAdaptiveThreshold(tileWidth, tileHeight, smoothWidth, smoothHeight, scoreFactor)
 
@@ -160,6 +166,8 @@ Only available for monochrome images. Tries to extract connected components (thi
 	"height": Number
 } ]
 ```
+
+### Image#distanceFunction(connectivity)
 
 ### Image#clearBox(x, y, width, height)
 
@@ -262,10 +270,6 @@ Returns the first barcode found as an object with the following format:
 	} ]
 }
 ```
-
-### ZXing#findCodes()
-
-Returns all barcodes found as an array of objects in the same format as `ZXing#findCode()`.
 
 ## TickReader
 
