@@ -191,13 +191,31 @@ Converts an image to a PNG encoded buffer.
 
 ## Tesseract
 
+A `Tesseract` object represents an optical character recognition engine, that reads text using [Tesseract](http://code.google.com/p/tesseract-ocr/) from an image. Tesseract supports many langauges and fonts (see [Tesseract/Downloads](http://code.google.com/p/tesseract-ocr/downloads/list)). New language files have to be installed in `node-dv/tessdata`.
+
 ### Tesseract#constructor()
+
+Creates a Tesseract engine with language set to english.
+
+### Tesseract#constructor(lang)
+
+Creates a Tesseract engine with the specified language. 
+
+### Tesseract#constructor(lang, image)
+
+Creates a Tesseract engine with the specified language and image.
 
 ### Tesseract#image
 
+Accessor for the input image.
+
 ### Tesseract#rectangle
 
+Accessor for the rectangle that specifies a "visible" area on the image.
+
 ### Tesseract#pageSegMode
+
+Accessor for the page segmentation mode. Valid values are: `osd_only`, `auto_osd`, `auto_only`, `auto`, `single_column`, `single_block_vert_text`, `single_block`, `single_line`, `single_word`, `circle_word`, `single_char`.
 
 ### Tesseract#clear()
 
@@ -205,15 +223,94 @@ Converts an image to a PNG encoded buffer.
 
 ### Tesseract#thresholdImage()
 
+Returns the binarized image Tesseract uses for its recognition.
+
 ### Tesseract#findRegions()
+
+Returns an array of objects, that describe page layout regions with the following format:
+
+```javascript
+[ {
+	"box": {
+		"x": Number,
+		"y": Number,
+		"width": Number,
+		"height": Number
+	},
+	"text": String
+} ]
+```
+
+### Tesseract#findParagraphs()
+
+Returns an array of objects, that describe paragraphs with the following format:
+
+```javascript
+[ {
+	"box": {
+		"x": Number,
+		"y": Number,
+		"width": Number,
+		"height": Number
+	},
+	"text": String
+} ]
+```
 
 ### Tesseract#findTextLines()
 
+Returns an array of objects, that describe text lines with the following format:
+
+```javascript
+[ {
+	"box": {
+		"x": Number,
+		"y": Number,
+		"width": Number,
+		"height": Number
+	}
+} ]
+```
+
 ### Tesseract#findWords()
+
+Returns an array of objects, that describe words with the following format:
+
+```javascript
+[ {
+	"box": {
+		"x": Number,
+		"y": Number,
+		"width": Number,
+		"height": Number
+	},
+	"text": String
+} ]
+```
 
 ### Tesseract#findSymbols()
 
+Returns an array of objects, that describe symbols with the following format:
+
+```javascript
+[ {
+	"box": {
+		"x": Number,
+		"y": Number,
+		"width": Number,
+		"height": Number
+	},
+	"text": String,
+	"choices": [ {
+		"text": String,
+		"confidence": Number 
+	} ]
+} ]
+```
+
 ### Tesseract#findText(format)
+
+Returns text in the specified format. Valid formats are: `plain`, `unlv`, `hocr`, `box`.
 
 ## ZXing
 
