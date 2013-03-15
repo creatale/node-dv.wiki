@@ -52,13 +52,13 @@ Luminance won't be a big issue, since it's pretty much controlled by the scannin
 
 ## Example
 
-Let's say you want to extract all of those things from our image. Let's start by thinning the thresholded image, thinning the background a little and dilate small white lines away:
+Let's say you want to extract all of those things from our image. Let's start by [thinning](http://en.wikipedia.org/wiki/Thinning_(morphology%29) the thresholded image; basically, this makes thin white lines even thinner. We can then dilate the remaining gaps away to get a set of region blobs:
 
 <p align="center">
   <img src="Example-1.png" alt="Page segmentation example" />
 </p>
 
-As you can see, the QR-Code has almost touched the border of it's framing rectangle. If they did, we can separate them using a distance transform and thresholding the distance again. Voila, the border is gone. To get rectangles we can use for cropping we're computing the connected components:
+As you can see, the QR-Code and it's framing rectangle have almost touched. But no worry, we can separate them again: by doing a [distance transform](http://en.wikipedia.org/wiki/Distance_transform) we get a kind of height map, where each pixel contains the shortest distance to a white pixel (first image). Thresholding *this* image will then effectively remove all elements with less than the specified width – voilá, the border is gone. Of course, this will also cut off the borders of larger elements, but we can mostly restore them by using erode (second image). Finally we're ready to get rectangles for cropping, by computing the connected components (and if we overcompensate in the 'erode' step, we even get a neat margin around our detected elements, as shown in the last image).
 
 <p align="center">
   <img src="Example-2.png" alt="Page segmentation example" />
