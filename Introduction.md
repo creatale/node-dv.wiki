@@ -10,7 +10,7 @@ Many computer vision systems use the [pipeline pattern](http://en.wikipedia.org/
   <img src="Computer-Vision-Pipeline.png" alt="Computer vision pipeline" />
 </p>
 
-### Preporcessing
+### Preprocessing
 
 When preprocessing the image you usually apply remove noise, hot pixels, etc. Think of it as preparing the image with [GIMP](http://www.gimp.org/) and [G'MIC](http://gmic.sourceforge.net/). It's all about making life easier for algorithms that follow.
 
@@ -32,7 +32,7 @@ In the end it's all about making life easier for algorithms that follow by dropp
 
 ### Feature extraction
 
-During [feature extraction](http://en.wikipedia.org/wiki/Feature_extraction) features such as lines, shapes, motion, etc. get extracted from a single segmented image or a series of segmented images (note: here be dragons!). To name some particularly popular algorithms: the [Canny edge detector](http://en.wikipedia.org/wiki/Canny_edge_detector) and [Hough transform](http://en.wikipedia.org/wiki/Hough_transform) can be used to extract edges and lines.
+During [feature extraction](http://en.wikipedia.org/wiki/Feature_extraction), features such as lines, shapes, motion, etc. get extracted from a single segmented image or a series of segmented images (note: here be dragons!). To name some particularly popular algorithms: the [Canny edge detector](http://en.wikipedia.org/wiki/Canny_edge_detector) and [Hough transform](http://en.wikipedia.org/wiki/Hough_transform) can be used to extract edges and lines.
 
 <p align="center">
   <img src="Feature-Edge-Hough.png" alt="Feature extraction using an edge detector and hough transform" />
@@ -40,25 +40,25 @@ During [feature extraction](http://en.wikipedia.org/wiki/Feature_extraction) fea
 
 ### Classification
 
-During [classification](http://en.wikipedia.org/wiki/Statistical_classification) all extracted features get classified to useful information, such as "this is an 'X' with a confidence of 90% or an 'x' with a confidence of 60%". This step usually involves some kind of decision tree and lots of statistics and sometimes machine learning.
+During [classification](http://en.wikipedia.org/wiki/Statistical_classification), all extracted features get classified to useful information, such as "this is an 'X' with a confidence of 90% or an 'x' with a confidence of 60%". This step usually involves some kind of decision tree and lots of statistics and sometimes machine learning.
 
-Since we're talking about real world images and real world is tricky, it's good to have some kind of confidence involved. Think of it as insurance or trust factor, that prevents your application from fatal misapprehension.
+Since we're talking about real world images and real world is tricky, it's good to have some kind of confidence involved. Think of it as insurance or trust factor that prevents your application from fatal misapprehension.
 
 ## Application to documents
 
-Since [DocumentVision](https://github.com/schulzch/node-dv) isn't about soccer robots or augmented reality games, so let's get down to business. Documents are usually printed on paper and get scanned under controlled conditions. Information that can be found on paper is ranging from figures and tables to barcodes, form elements and text.
+Since [DocumentVision](https://github.com/schulzch/node-dv) isn't about soccer robots or augmented reality games, let's get down to business. Documents are usually printed on paper and get scanned under controlled conditions. Information that can be found on paper is ranging from figures and tables to barcodes, form elements and text.
 
-Luminance won't be a big issue, since it's pretty much controlled by the scanned. Sometimes you have to do background normalization (bad scanner, bad copy). Segmentation depends on what you want to do. If you're interested in simple text Otsu's algorithm applied to the whole page will usually do the job. When printing is bad on a shiny form paper it might be a good idea to use an adaptive version of Otsu or remove to form paper (e.g. form paper is red, printed text is black) from the image. After that you can simply throw Tesseract, ZXing or TickReader at to get your information.
+Luminance won't be a big issue, since it's pretty much controlled by the scanning device. Sometimes you have to do background normalization (bad scanner, bad copy). Segmentation depends on what you want to do. If you're interested in simple text, Otsu's algorithm applied to the whole page will usually do the job. When the printing is bad on a shiny form paper it might be a good idea to use an adaptive version of Otsu or remove to form paper (e.g. form paper is red, printed text is black) from the image. After that you can simply throw Tesseract, ZXing or TickReader at it to get your information.
 
 ## Example
 
-Lets say you want to extract all of those things from our image. Lets start by thinning thresholding the image, thinning the background a little and dilate small white lines away:
+Let's say you want to extract all of those things from our image. Let's start by thinning the thresholded image, thinning the background a little and dilate small white lines away:
 
 <p align="center">
   <img src="Example-1.png" alt="Page segmentation example" />
 </p>
 
-As you can see the QR-Code has almost touched the border of it's framing rectangle. If they did, we can separate them using a distance transform and thresholding the distance again. Voila the border is gone. To get rectangles we can use for cropping we're computing the connected components:
+As you can see, the QR-Code has almost touched the border of it's framing rectangle. If they did, we can separate them using a distance transform and thresholding the distance again. Voila, the border is gone. To get rectangles we can use for cropping we're computing the connected components:
 
 <p align="center">
   <img src="Example-2.png" alt="Page segmentation example" />
