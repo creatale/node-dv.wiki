@@ -1,10 +1,10 @@
 # Introduction to Computer Vision
 
-[Computer vision](http://en.wikipedia.org/wiki/Computer_vision) (combines many fields from computer science to extract (high-level) information from (low-level) image data.
+[Computer vision](http://en.wikipedia.org/wiki/Computer_vision) combines many fields from computer science to extract (high-level) information from (low-level) image data.
 
 ## Pipeline
 
-Many computer vision systems use the [pipeline pattern](http://en.wikipedia.org/wiki/Pipeline_%28software%29). The pipeline can usually be broken down into the following steps:
+Many computer vision systems use the [pipeline pattern](http://en.wikipedia.org/wiki/Pipeline_%28software%29). This pipeline can usually be broken down into the following steps:
 
 <p align="center">
   <img src="Computer-Vision-Pipeline.png" alt="Computer vision pipeline" />
