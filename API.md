@@ -225,7 +225,7 @@ Accessor for the page segmentation mode. Valid values are: `osd_only`, `auto_osd
 
 Returns the binarized image Tesseract uses for its recognition.
 
-### Tesseract#findRegions()
+### Tesseract#findRegions(recognize)
 
 Returns an array of objects, that describe page layout regions with the following format:
 
@@ -241,7 +241,9 @@ Returns an array of objects, that describe page layout regions with the followin
 } ]
 ```
 
-### Tesseract#findParagraphs()
+You can omit text information by setting `recognize = false`, which is considerably faster.
+
+### Tesseract#findParagraphs(recognize)
 
 Returns an array of objects, that describe paragraphs with the following format:
 
@@ -257,7 +259,9 @@ Returns an array of objects, that describe paragraphs with the following format:
 } ]
 ```
 
-### Tesseract#findTextLines()
+You can omit text information by setting `recognize = false`, which is considerably faster.
+
+### Tesseract#findTextLines(recognize)
 
 Returns an array of objects, that describe text lines with the following format:
 
@@ -272,7 +276,9 @@ Returns an array of objects, that describe text lines with the following format:
 } ]
 ```
 
-### Tesseract#findWords()
+You can omit text information by setting `recognize = false`, which is considerably faster.
+
+### Tesseract#findWords(recognize)
 
 Returns an array of objects, that describe words with the following format:
 
@@ -288,7 +294,9 @@ Returns an array of objects, that describe words with the following format:
 } ]
 ```
 
-### Tesseract#findSymbols()
+You can omit text information by setting `recognize = false`, which is considerably faster.
+
+### Tesseract#findSymbols(recognize)
 
 Returns an array of objects, that describe symbols with the following format:
 
@@ -307,6 +315,8 @@ Returns an array of objects, that describe symbols with the following format:
 	} ]
 } ]
 ```
+
+You can omit text information by setting `recognize = false`, which is considerably faster.
 
 ### Tesseract#findText(format)
 
