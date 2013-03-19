@@ -66,6 +66,10 @@ Example:
 redness = colorImage.toGray(1, 0, 0).subtract(colorImage.toGray(0, 0.5, 0.5))
 ```
 
+### Image#convolve(halfWidth, halfHeight)
+
+Applies a convoltuion kernel with the specified width * 2 and height * 2.
+
 ### Image#rotate(angle)
 
 Rotates the image around its center by the specified angle in degrees.
