@@ -382,6 +382,8 @@ Returns the first barcode found as an object with the following format:
 }
 ```
 
+`type` denotes the barcodes type. Possible values of `type` are: `None`, `QR_CODE`, `DATA_MATRIX`, `PDF417`, `UPC_E`, `UPC_A`, `EAN_8`, `EAN_13`, `CODE_128`, `CODE_39`, `ITF`, `AZTEC`. `data` denotes the stringified data read from the barcode. `buffer` denotes the decoded binary data of the barcode before conversion into another character encoding. `points` denotes the points in pixels which were used by the barcode reader to detect the barcode.
+
 ## TickReader
 
 ### TickReader#constructor()
