@@ -18,6 +18,10 @@ Creates a copy of otherImage.
 
 Creates an image from a Buffer object, that contains the PNG encoded image.
 
+### Image#constructor('jpg', buffer)
+
+Creates an image from a Buffer object, that contains the JPG encoded image.
+
 ### Image#constructor('rgba', buffer, width, height)
 
 Creates an image from an RGBA buffer (32 bit per pixel) with the specified width and height.
@@ -241,7 +245,8 @@ Returns an array of objects, that describe page layout regions with the followin
 		"width": Number,
 		"height": Number
 	},
-	"text": String
+	"text": String,
+	"confidence": Number
 } ]
 ```
 
@@ -259,7 +264,8 @@ Returns an array of objects, that describe paragraphs with the following format:
 		"width": Number,
 		"height": Number
 	},
-	"text": String
+	"text": String,
+	"confidence": Number
 } ]
 ```
 
@@ -294,7 +300,8 @@ Returns an array of objects, that describe words with the following format:
 		"width": Number,
 		"height": Number
 	},
-	"text": String
+	"text": String,
+	"confidence": Number
 } ]
 ```
 
@@ -313,6 +320,7 @@ Returns an array of objects, that describe symbols with the following format:
 		"height": Number
 	},
 	"text": String,
+	"confidence": Number,
 	"choices": [ {
 		"text": String,
 		"confidence": Number 
@@ -350,7 +358,7 @@ List of barcodes the reader tries to find. It's specified as an object and missi
 {
 	QR_CODE: true,
 	DATA_MATRIX: true,
-	PDF417: true,
+	PDF_417: true,
 	UPC_E: true,
 	UPC_A: true,
 	EAN_8: true,
@@ -382,20 +390,4 @@ Returns the first barcode found as an object with the following format:
 }
 ```
 
-`type` denotes the barcodes type. Possible values of `type` are: `None`, `QR_CODE`, `DATA_MATRIX`, `PDF417`, `UPC_E`, `UPC_A`, `EAN_8`, `EAN_13`, `CODE_128`, `CODE_39`, `ITF`, `AZTEC`. `data` denotes the stringified data read from the barcode. `buffer` denotes the decoded binary data of the barcode before conversion into another character encoding. `points` denotes the points in pixels which were used by the barcode reader to detect the barcode.
-
-## TickReader
-
-### TickReader#constructor()
-
-### TickReader#getHorizontalProjection()
-
-### TickReader#getVerticalProjection()
-
-### TickReader#locatePeaks()
-
-### TickReader#getFill()
-
-### TickReader#getFillRatio()
-
-### TickReader#checkboxIsChecked()
+`type` denotes the barcodes type. Possible values of `type` are: `None`, `QR_CODE`, `DATA_MATRIX`, `PDF_417`, `UPC_E`, `UPC_A`, `EAN_8`, `EAN_13`, `CODE_128`, `CODE_39`, `ITF`, `AZTEC`. `data` denotes the stringified data read from the barcode. `buffer` denotes the decoded binary data of the barcode before conversion into another character encoding. `points` denotes the points in pixels which were used by the barcode reader to detect the barcode.
