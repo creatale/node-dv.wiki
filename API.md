@@ -225,6 +225,10 @@ Accessor for the rectangle that specifies a "visible" area on the image.
 
 Accessor for the page segmentation mode. Valid values are: `osd_only`, `auto_osd`, `auto_only`, `auto`, `single_column`, `single_block_vert_text`, `single_block`, `single_line`, `single_word`, `circle_word`, `single_char`.
 
+### Tesseract#symbolWhitelist
+
+Accessor for a list of valid characters, e.g `0123456789`. An empty string means nothing is blacklisted.
+
 ### Tesseract#clear()
 
 ### Tesseract#clearAdaptiveClassifier()
@@ -330,9 +334,27 @@ Returns an array of objects, that describe symbols with the following format:
 
 You can omit text information by setting `recognize = false`, which is considerably faster.
 
-### Tesseract#findText(format)
+### Tesseract#findText(format, [withConfidence])
 
-Returns text in the specified format. Valid formats are: `plain`, `unlv`, `hocr`, `box`.
+Returns text in the specified format. Valid formats are: `plain`, `unlv`. Setting `withConfidence` will return an object instead of a string: 
+
+```javascript
+[ {
+	"text": String,
+	"confidence": Number,
+} ]
+```
+
+### Tesseract#findText(format, pageNumber[, withConfidence])
+
+Returns text in the specified format. Valid formats are: `plain`, `unlv`. Setting `withConfidence` will return an object instead of a string: 
+
+```javascript
+[ {
+	"text": String,
+	"confidence": Number,
+} ]
+```
 
 ## ZXing
 
