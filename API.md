@@ -110,6 +110,10 @@ The `mask` parameter is optional and must be a monochrome image of same width an
 
 Applies a rank (0.0 ... 1.0) filter of the specified width and height (think of it as radius) to this image and returns the result. If you set rank to 0.5 you'll get a [Median Filter](http://en.wikipedia.org/wiki/Median_filter). Note that this type of filter works best with odd sizes like 3 or 5.
 
+### Image#medianCutQuant(depth)
+
+Color image quantization using median cut algorithm. `depth` must be between 1, 2, 4, 8.
+
 ### Image#threshold(value = 128)
 
 Converts a grayscale image to monochrome using a global threshold. `value` must be between 0 and 255.
