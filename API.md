@@ -110,6 +110,11 @@ The `mask` parameter is optional and must be a monochrome image of same width an
 
 Applies a rank (0.0 ... 1.0) filter of the specified width and height (think of it as radius) to this image and returns the result. If you set rank to 0.5 you'll get a [Median Filter](http://en.wikipedia.org/wiki/Median_filter). Note that this type of filter works best with odd sizes like 3 or 5.
 
+### Image#octreeColorQuant(colors)
+
+Color image quantization using an octree based algorithm. `colors` must be between 2 and 256.
+Note that support for the resulting palette image is highly experimental at this point; only `toGray()` and `toBuffer('png')` are guaranteed to work.
+
 ### Image#medianCutQuant(colors)
 
 Color image quantization using median cut algorithm. `colors` must be between 2 and 256.
