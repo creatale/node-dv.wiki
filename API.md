@@ -4,6 +4,21 @@ This is the API reference of DocumentVision. It lists all functions that can be 
 
 **Note: Since the API is far from final, this page is a work in progress.**
 
+## Box
+
+Boxes are convinience objects:
+
+```javascript
+{
+	"x": Number,
+	"y": Number,
+	"width": Number,
+	"height": Number
+}
+```
+
+The following rules apply when numbers are rounded to pixel coordinates: `Math.floor(x)`, `Math.floor(y)`, `Math.ceil(width)` and `Math.ceil(height)`.
+
 ## Image
 
 An `Image` object stores either a RGB or grayscale bitmap with 8 bit per channel, or a monochrome bitmap with 1 bit per pixel. Loading 32 bit RGBA is supported for convenience, but the alpha channel will be discarded. Some operations are only available for certain bitdepths, and no automatic conversion is done. See `toGray`, `threshold`, and `otsuAdaptiveThreshold` for that.
@@ -86,7 +101,7 @@ Scales an image proportionally by scale (1.0 = 100%).
 
 Scales an image by scaleX and scaleY (1.0 = 100%).
 
-### Image#crop(left, top, width, height)
+### Image#crop(box)
 
 Crops an image from this image by the specified rectangle and returns the resulting image.
 
@@ -97,6 +112,8 @@ Only available for grayscale images. Returns the histogram in an array of length
 The `mask` parameter is optional and must be a monochrome image of same width and height; only pixels where `mask` is 0 will be counted.
 
 ### Image#setMasked(mask, value)
+
+XXX
 
 ### Image#applyCurve(mapping, mask)
 
@@ -146,7 +163,11 @@ Applies a [Dilate Filter](http://en.wikipedia.org/wiki/Dilation_%28morphology%29
 
 ### Image#thin(type, connectivity, maxIterations)
 
+XXX
+
 ### Image#maxDynamicRange(scale)
+
+XXX
 
 ### Image#otsuAdaptiveThreshold(tileWidth, tileHeight, smoothWidth, smoothHeight, scoreFactor)
 
@@ -187,13 +208,15 @@ Only available for monochrome images. Tries to extract connected components (thi
 
 ### Image#distanceFunction(connectivity)
 
-### Image#clearBox(x, y, width, height)
+XXX
+
+### Image#clearBox(box)
 
 **Note: this function actually changes the image!**
 
 Fills a specified rectangle with white.
 
-### Image#drawBox(x, y, width, height, borderWidth, operation)
+### Image#drawBox(box, borderWidth, operation)
 
 **Note: this function actually changes the image!**
 
@@ -241,7 +264,11 @@ Accessor for a list of valid characters, e.g `0123456789`. An empty string means
 
 ### Tesseract#clear()
 
+XXX
+
 ### Tesseract#clearAdaptiveClassifier()
+
+XXX
 
 ### Tesseract#thresholdImage()
 
