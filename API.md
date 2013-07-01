@@ -222,6 +222,12 @@ Fills a specified rectangle with white.
 
 Draws a rectangle to this image with the specified border. The possible pixel manipulating operations are `set`, `unset` and `flip`.
 
+### Image#drawBox(box, borderWidth, red, green, blue, [frac])
+
+**Note: this function actually changes the image!**
+
+Draws a rectangle to this image with the specified border in the specified color with an optional blending parameter (0.0: transparent; 1.0: no transparency).
+
 ### Image#toBuffer()
 
 Returns the raw image data as buffer. For color images, the result contains three bytes per pixel in the order R, G, B; for grayscale *and* monochrome images, it contains one byte per pixel.
