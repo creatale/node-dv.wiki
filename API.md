@@ -89,6 +89,10 @@ redness = colorImage.toGray(1, 0, 0).subtract(colorImage.toGray(0, 0.5, 0.5))
 
 Applies a convoltuion kernel with the specified dimensions. Image convolution is an operation where each destination pixel is computed based on a weighted sum of a set of nearby source pixels.
 
+### Image#unsharpMasking(halfWidth, fraction)
+
+[Unsharp Masking](http://en.wikipedia.org/wiki/Unsharp_masking) creates an unsharp mask using `halfWidth`. The `fraction` determines how much of the edge is added back into image. The resulting image appears clearer, but it is generally less accurate.
+
 ### Image#rotate(angle)
 
 Rotates the image around its center by the specified angle in degrees.
@@ -113,7 +117,7 @@ The `mask` parameter is optional and must be a monochrome image of same width an
 
 ### Image#setMasked(mask, value)
 
-XXX
+Sets the specified `value` to each pixel set in the `mask`.
 
 ### Image#applyCurve(mapping, mask)
 
@@ -163,11 +167,11 @@ Applies a [Dilate Filter](http://en.wikipedia.org/wiki/Dilation_%28morphology%29
 
 ### Image#thin(type, connectivity, maxIterations)
 
-XXX
+Applies morphological thinning of `type` (`fg` or `bg`) with the specified `connectivitiy` (4 or 8) and `maxIterations` (0 to iterate until complete).
 
 ### Image#maxDynamicRange(scale)
 
-XXX
+Scales an 8bpp image for maximum dynamic range. `scale` must be either `log` or `linear`.
 
 ### Image#otsuAdaptiveThreshold(tileWidth, tileHeight, smoothWidth, smoothHeight, scoreFactor)
 
@@ -208,7 +212,7 @@ Only available for monochrome images. Tries to extract connected components (thi
 
 ### Image#distanceFunction(connectivity)
 
-XXX
+The [Distance Function](http://en.wikipedia.org/wiki/Distance_transform) works on 1bpp images. It labels each pixel with the largest distance between this and any other pixel in its connected component. The `connectivity` is either 4 or 8.
 
 ### Image#clearBox(box)
 
@@ -270,11 +274,11 @@ Accessor for a list of valid characters, e.g `0123456789`. An empty string means
 
 ### Tesseract#clear()
 
-XXX
+Clears the tesseract image and its last results.
 
 ### Tesseract#clearAdaptiveClassifier()
 
-XXX
+Clears all adaptive classifiers (use this when results vary during scanning).
 
 ### Tesseract#thresholdImage()
 
