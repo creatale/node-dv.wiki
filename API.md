@@ -232,13 +232,15 @@ Draws a rectangle to this image with the specified border. The possible pixel ma
 
 Draws a rectangle to this image with the specified border in the specified color with an optional blending parameter (0.0: transparent; 1.0: no transparency).
 
-### Image#toBuffer()
+### Image#toBuffer(format = 'raw')
 
-Returns the raw image data as buffer. For color images, the result contains three bytes per pixel in the order R, G, B; for grayscale *and* monochrome images, it contains one byte per pixel.
+Converts the Image in the specified `format` to a buffer.
 
-### Image#toBuffer('png')
+Specifying `raw` returns the raw image data as buffer. For color images, the result contains three bytes per pixel in the order R, G, B; for grayscale *and* monochrome images, it contains one byte per pixel.
 
-Converts an image to a PNG encoded buffer.
+Specifying `png` returns a PNG encoded image as buffer.
+
+Specifying `jpg` returns a JPG encoded image as buffer.
 
 ## Tesseract
 
