@@ -1,8 +1,10 @@
-# Tutorial: Recognition
+This tutorial assumes that your documents are *clean*. If your documents look paper-ish, luminace is bad, little to no ink was used while printing on form papers with random of offsets or other funny real world problems you should read the tutorial about [preprocessing](https://github.com/creatale/node-dv/wiki/Tutorial-Preprocessing) first.
 
-(This page is a bit outdated and will be redone soon)
+## Dealing with page layout
 
-Let's say you want to extract all of those things from our image. Let's start by [thinning](http://en.wikipedia.org/wiki/Thinning_(morphology%29) the thresholded image; basically, this makes thin white lines even thinner. We can then dilate the remaining gaps away to get a set of region blobs:
+Articles have text, drawings, tables and page numbers. Forms have labels and all sorts of fields. These diffrent types of content need to be handled diffrently and thus you have to deal with page layout.
+
+We'll take a very simple approach to page layout here. Let's start by [thinning](http://en.wikipedia.org/wiki/Thinning_(morphology%29) the thresholded image; basically, this makes thin white lines even thinner. We can then dilate the remaining gaps away to get a set of region blobs:
 
 <p align="center">
   <img src="images/Example-1.png" alt="Page segmentation example" />
@@ -13,8 +15,6 @@ As you can see, the QR-Code and its framing rectangle have almost touched. But n
 <p align="center">
   <img src="images/Example-2.png" alt="Page segmentation example" />
 </p>
-
-# Code
 
 If you want to try for yourself, here is the code:
 
@@ -34,3 +34,15 @@ for (var i in boxes) {
 	// Do something useful with our image.
 }
 ```
+
+## Recognizing text
+
+You've found a planned, but not yet implemented section. Sorry for the inconvenience.
+
+## Recognizing barcodes
+
+You've found a planned, but not yet implemented section. Sorry for the inconvenience.
+
+## Recognizing checkboxes
+
+You've found a planned, but not yet implemented section. Sorry for the inconvenience.
