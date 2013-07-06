@@ -1,8 +1,14 @@
-This tutorial assumes that your documents are *clean*. If your documents look paper-ish, luminace is bad, little to no ink was used while printing on form papers with random of offsets or other funny real world problems you should read the tutorial about [preprocessing](https://github.com/creatale/node-dv/wiki/Tutorial-Preprocessing) first.
+This tutorial assumes that your documents are *clean*. If your documents look paper-ish, luminace is bad, little to no ink was used while printing on form papers with random of offsets or other funny real world problems you should read the tutorial about [preprocessing](https://github.com/creatale/node-dv/wiki/Tutorial-Preprocessing) first. We'll be using the following screenshot for this tutorial:
+
+<p align="center">
+  <img src="images/screen-form.png" alt="Example form (screenshot)" />
+</p>
 
 ## Dealing with page layout
 
 Articles have text, drawings, tables and page numbers. Forms have labels and all sorts of fields. These diffrent types of content need to be handled diffrently and thus you have to deal with page layout.
+
+(TODO: rewrite this section for new image)
 
 We'll take a very simple approach to page layout here. Let's start by [thinning](http://en.wikipedia.org/wiki/Thinning_(morphology%29) the thresholded image; basically, this makes thin white lines even thinner. We can then dilate the remaining gaps away to get a set of region blobs:
 
@@ -37,12 +43,12 @@ for (var i in boxes) {
 
 ## Recognizing text
 
-You've found a planned, but not yet implemented section. Sorry for the inconvenience.
+TODO: You've found a planned, but not yet implemented section. Sorry for the inconvenience.
 
 ## Recognizing barcodes
 
-You've found a planned, but not yet implemented section. Sorry for the inconvenience.
+TODO: You've found a planned, but not yet implemented section. Sorry for the inconvenience.
 
 ## Recognizing checkboxes
 
-You've found a planned, but not yet implemented section. Sorry for the inconvenience.
+TODO: You've found a planned, but not yet implemented section. Sorry for the inconvenience.
