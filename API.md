@@ -76,6 +76,10 @@ Returns the (boolean) difference of two images with equal depth, aligning them t
 
 Returns the (boolean) exclusive disjunction of two images with equal depth, aligning them to the upper left corner.
 
+### Image#add(otherImage)
+
+If the images are monochrome, dispatches to Leptonica's `pixOr`. Otherwise, returns the channelwise addition of b to a, clipped at 255.
+
 ### Image#subtract(otherImage)
 
 If the images are monochrome, dispatches to Leptonica's `pixSubtract` and is equivalent to `a.and(b.invert())`. Otherwise, returns the channelwise subtraction of b from a, clipped at zero.
@@ -89,9 +93,11 @@ redness = colorImage.toGray(1, 0, 0).subtract(colorImage.toGray(0, 0.5, 0.5))
 
 Applies a convoltuion kernel with the specified dimensions. Image convolution is an operation where each destination pixel is computed based on a weighted sum of a set of nearby source pixels.
 
-### Image#unsharpMasking(halfWidth, fraction)
+### Image#unsharp(halfWidth, fraction)
 
 [Unsharp Masking](http://en.wikipedia.org/wiki/Unsharp_masking) creates an unsharp mask using `halfWidth`. The `fraction` determines how much of the edge is added back into image. The resulting image appears clearer, but it is generally less accurate.
+
+The use of `Image#unsharpMasking()` is deprecated.
 
 ### Image#rotate(angle)
 
