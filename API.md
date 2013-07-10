@@ -29,6 +29,10 @@ Its mostly backed by [Leptonica](http://www.leptonica.com/). Operations will ret
 
 Creates a copy of otherImage.
 
+### Image#constructor(width, height, depth)
+
+Creates an empty image with the specified dimensions (note: this constructor is experimental and likely to change).
+
 ### Image#constructor('png', buffer)
 
 Creates an image from a Buffer object, that contains the PNG encoded image.
@@ -237,6 +241,12 @@ Draws a rectangle to this image with the specified border. The possible pixel ma
 **Note: this function actually changes the image!**
 
 Draws a rectangle to this image with the specified border in the specified color with an optional blending parameter (0.0: transparent; 1.0: no transparency).
+
+### Image#drawImage(image, box)
+
+**Note: this function actually changes the image!**
+
+Draws an image to this image with the specified destination box.
 
 ### Image#toBuffer(format = 'raw')
 
