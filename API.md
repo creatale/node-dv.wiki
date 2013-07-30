@@ -175,6 +175,14 @@ Applies an [Erode Filter](http://en.wikipedia.org/wiki/Erosion_%28morphology%29)
 
 Applies a [Dilate Filter](http://en.wikipedia.org/wiki/Dilation_%28morphology%29) and returns the result.
 
+### Image#open(width, height)
+
+Applies an [Open Filter](http://en.wikipedia.org/wiki/Opening_%28morphology%29) and returns the result.
+
+### Image#close(width, height)
+
+Applies a [Close Filter](http://en.wikipedia.org/wiki/Closing_%28morphology%29) and returns the result.
+
 ### Image#thin(type, connectivity, maxIterations)
 
 Applies morphological thinning of `type` (`fg` or `bg`) with the specified `connectivitiy` (4 or 8) and `maxIterations` (0 to iterate until complete).
