@@ -167,6 +167,22 @@ Converts an RGB image to grayscale using the specified widths for each channel.
 
 Converts an RGB image to grayscale by selecting either the `'min'` or `'max'` channel. This can act as a simple color filter: 'max' maps colored pixels towards white, while 'min' maps colored pixels towards black.
 
+### Image#toColor()
+
+Converts a grayscale image to a color image.
+
+### Image#toHSV()
+
+Converts from [RGB](https://en.wikipedia.org/wiki/RGB_color_model) to [HSV](https://en.wikipedia.org/wiki/HSL_and_HSV) color space. HSV has the following ranges:
+
+- Hue: `[0 .. 239]`
+- Saturation: `[0 .. 255]`
+- Value: `[0 .. 255]`
+
+### Imave#toRGB()
+
+Converts from [HSV](https://en.wikipedia.org/wiki/HSL_and_HSV) to [RGB](https://en.wikipedia.org/wiki/RGB_color_model) color space.
+
 ### Image#erode(width, height)
 
 Applies an [Erode Filter](http://en.wikipedia.org/wiki/Erosion_%28morphology%29) and returns the result.
