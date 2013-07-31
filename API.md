@@ -119,6 +119,16 @@ Scales an image by scaleX and scaleY (1.0 = 100%).
 
 Crops an image from this image by the specified rectangle and returns the resulting image.
 
+### Image#inRange(lower1, lower2, lower3, upper1, upper2, upper3)
+
+Creates a mask by testing if `pixels` (RGB, HSV, ...) are between `lower` and `upper`. Formally speaking:
+
+```
+  lower1 ≤ pixel1 ≤ upper1
+∧ lower2 ≤ pixel2 ≤ upper2
+∧ lower3 ≤ pixel3 ≤ upper3
+```
+
 ### Image#histogram(mask)
 
 Only available for grayscale images. Returns the histogram in an array of length 256, where each entry represents the fraction (0.0 to 1.0) of that color in the image.
