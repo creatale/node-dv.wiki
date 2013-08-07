@@ -29,6 +29,10 @@ Its mostly backed by [Leptonica](http://www.leptonica.com/). Operations will ret
 
 Creates a copy of otherImage.
 
+### Image#constructor(image1, image2, image3)
+
+Creates a 32 bit imagen from three 8 bit images, where each image represents one channel of RGB or HSV.
+
 ### Image#constructor(width, height, depth)
 
 Creates an empty image with the specified dimensions (note: this constructor is experimental and likely to change).
