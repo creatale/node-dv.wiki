@@ -322,7 +322,7 @@ Accessor for the rectangle that specifies a "visible" area on the image.
 
 ### Tesseract#pageSegMode
 
-Accessor for the page segmentation mode. Valid values are: `osd_only`, `auto_osd`, `auto_only`, `auto`, `single_column`, `single_block_vert_text`, `single_block`, `single_line`, `single_word`, `circle_word`, `single_char`.
+Accessor for the page segmentation mode. Valid values are: `osd_only`, `auto_osd`, `auto_only`, `auto`, `single_column`, `single_block_vert_text`, `single_block`, `single_line`, `single_word`, `circle_word`, `single_char`, `sparse_text`, `sparse_text_osd`.
 
 ### Tesseract#symbolWhitelist
 
