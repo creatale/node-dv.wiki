@@ -272,6 +272,18 @@ The [Distance Function](http://en.wikipedia.org/wiki/Distance_transform) works o
 
 Fills a specified rectangle with white.
 
+### Image#fillBox(box, value)
+
+**Note: this function actually changes the image!**
+
+Draws a filled rectangle to this image with the specified value. Works for 8bpp and 1bpp images.
+
+### Image#fillBox(box, r, g, b [, fraction])
+
+**Note: this function actually changes the image!**
+
+Draws a filled rectangle to this image in the specified color with an optional blending parameter (0.0: transparent; 1.0: no transparency).
+
 ### Image#drawBox(box, borderWidth, operation)
 
 **Note: this function actually changes the image!**
