@@ -139,6 +139,10 @@ Only available for grayscale images. Returns the histogram in an array of length
 
 The `mask` parameter is optional and must be a monochrome image of same width and height; only pixels where `mask` is 0 will be counted.
 
+### Image#projection(mode)
+
+Computes the `horizontal` or `vertical` projection of an 1bpp or 8bpp image.
+
 ### Image#setMasked(mask, value)
 
 Sets the specified `value` to each pixel set in the `mask`.
@@ -272,7 +276,7 @@ Fills a specified rectangle with white.
 
 **Note: this function actually changes the image!**
 
-Draws a rectangle to this image with the specified border. The possible pixel manipulating operations are `set`, `unset` and `flip`.
+Draws a rectangle to this image with the specified border. The possible pixel manipulating operations are `set`, `clear` and `flip`.
 
 ### Image#drawBox(box, borderWidth, red, green, blue, [frac])
 
