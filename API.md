@@ -344,6 +344,19 @@ Accessor for the page segmentation mode. Valid values are: `osd_only`, `auto_osd
 
 Accessor for a list of valid characters, e.g `0123456789`. An empty string means nothing is blacklisted.
 
+### Tesseract#*&lt;variable&gt;*
+
+Accessor for internal variables. Some of them are [documented](https://code.google.com/p/tesseract-ocr/) - when in doubt, use `grep`. To get a list of variables you can use this snippet:
+
+```javascript
+var tesseract = new dv.Tesseract();
+for (var key in tesseract) {
+	if (typeof tesseract[key] !== 'function') {
+		console.log(key + " = " + tesseract[key]);
+	}
+}
+```
+
 ### Tesseract#clear()
 
 Clears the tesseract image and its last results.
