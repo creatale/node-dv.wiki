@@ -340,13 +340,11 @@ Accessor for the rectangle that specifies a "visible" area on the image.
 
 Accessor for the page segmentation mode. Valid values are: `osd_only`, `auto_osd`, `auto_only`, `auto`, `single_column`, `single_block_vert_text`, `single_block`, `single_line`, `single_word`, `circle_word`, `single_char`, `sparse_text`, `sparse_text_osd`.
 
-### Tesseract#symbolWhitelist
-
-Accessor for a list of valid characters, e.g `0123456789`. An empty string means nothing is blacklisted.
-
 ### Tesseract#*&lt;variable&gt;*
 
 Accessor for internal variables. Some of them are [documented](https://code.google.com/p/tesseract-ocr/) - when in doubt, use `grep`. To get a list of variables you can use this snippet:
+
+Hint: if all you want is numbers set `tessedit_char_whitelist = "0123456789"`.
 
 ```javascript
 var tesseract = new dv.Tesseract();
