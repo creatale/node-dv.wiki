@@ -238,6 +238,20 @@ The smooth size controls the a convolution kernel applied to threshold array (us
 }
 ```
 
+### Image#lineSegments(accuracy, maxLineSegments, useWeightedMeanShift)
+
+Detects Line Segments with the specified `accuracy` (`3` is a good start). The number of found line segments can be limited using `maxLineSegments` (`0` is unlimited). The result is returned as array:
+
+```javascript
+[
+	{
+		"p1": {x: Number, y: Number},
+		"p2": {x: Number, y: Number},
+		"error": Number
+	}
+]
+```
+
 ### Image#findSkew()
 
 Only available for monochrome images. Tries to find the skew of this image. The resulting angle is in degree. The confidence is between 0.0 and 1.0. The result is returned as object:
@@ -295,6 +309,18 @@ Draws a rectangle to this image with the specified border. The possible pixel ma
 **Note: this function actually changes the image!**
 
 Draws a rectangle to this image with the specified border in the specified color with an optional blending parameter (0.0: transparent; 1.0: no transparency).
+
+### Image#drawLine(p1, p2, width, operation)
+
+**Note: this function actually changes the image!**
+
+Draws a line between p1 and p2 to this image with the specified line width. The possible pixel manipulating operations are `set`, `clear` and `flip`.
+
+### Image#drawLine(p1, p2, width, red, green, blue, [frac])
+
+**Note: this function actually changes the image!**
+
+Draws a line between p1 and p2 to this image with the specified line width in the specified color with an optional blending parameter (0.0: transparent; 1.0: no transparency).
 
 ### Image#drawImage(image, box)
 
