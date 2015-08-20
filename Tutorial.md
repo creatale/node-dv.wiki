@@ -10,7 +10,7 @@ Lets assume your documents look paper-ish, luminace is bad, little to no ink was
   <img src="images/form1-scan.png" alt="Example form (scan)" />
 </p>
 
-Our image is two times larger than its source image, its hard to read and sufferes from many things:
+Our image is two times larger than its source image, its hard to read and suffers from many things:
 
 - skewed wavy paper (paper is never flat)
 - degenerated toner (one summer day)
