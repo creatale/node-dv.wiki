@@ -90,7 +90,8 @@ If the images are monochrome, dispatches to Leptonica's `pixOr`. Otherwise, retu
 
 ### Image#subtract(otherImage)
 
-If the images are monochrome, dispatches to Leptonica's `pixSubtract` and is equivalent to `a.and(b.invert())`. Otherwise, returns the channelwise subtraction of b from a, clipped at zero.
+If the images are monochrome, dispatches to Leptonica's `pixSubtract` and is equivalent to `a.and(b.invert())`. For grayscale images, returns the pixelwise subtraction of b from a, clipped at zero.
+For color, the entire RGB value is subtracted instead of doing channelwise subtraction (ask Leptonica why).
 
 Example:
 ```javascript
