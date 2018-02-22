@@ -32,7 +32,7 @@ Let's assume your pre-processing was good enough and your image looks like this:
 </p>
 
 
-You image may looks perfect but its still tricky to read as you'll have to deal with page layout. We'll take a very simple approach here. Let's start by [thinning](http://en.wikipedia.org/wiki/Thinning_(morphology%29)) the 1bpp image to make thin white lines even thinner. After this we dilate the remaining gaps to get a set of pixel regions:
+You image may looks perfect but its still tricky to read as you'll have to deal with page layout. We'll take a very simple approach here. Let's start by [thinning](http://en.wikipedia.org/wiki/Thinning_%28morphology%29) the 1bpp image to make thin white lines even thinner. After this we dilate the remaining gaps to get a set of pixel regions:
 
 <p align="center">
   <img src="images/form2-step1.png" alt="Simpe form (step 1)" />
